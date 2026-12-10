@@ -3015,6 +3015,15 @@
    "url": "https://archive.org/details/bayan-ul-quran-dr-israr/bayan-ul-quran-dr-israr-urdu-vol-7/page/n9/mode/2up",
    "cover": "media/mxhqjnim-cover.jpg",
    "author": "ڈاکٹر اسرار احمد رحمہ اللہ"
+  },
+  {
+   "id": "bmxhqryrw9v",
+   "cat": "tafseer",
+   "title": "تفسیر قرطبی (اردو ترجمہ) — جلد اول",
+   "series": "تفسیر قرطبی (اردو ترجمہ)",
+   "vol": "جلد اول",
+   "url": "https://dn760001.eu.archive.org/0/items/TafseerQurtbiAllVolumesUrdu/Tafseer-Qurtbi-Jild-1.pdf",
+   "author": "امام ابو عبد اللہ محمد بن احمد القرطبی رحمہ اللہ"
   }
  ],
  "hadith": [
@@ -4247,7 +4256,7 @@
  "tafmap": {
   "معارف القرآن": {
    "1": {
-    "b": "tf-maarif-1",
+    "b": "bmwypcfb4cr",
     "p": 1
    }
   }
