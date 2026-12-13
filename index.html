@@ -856,7 +856,7 @@ function btn(l,f){return t("button",{type:"button",onclick:f},l)}
 var art=t("article"),badge=t("p"),bar=t("i"),top=t("nav"),prev=btn("→ پچھلا صفحہ",function(){go(n-1)}),next=btn("اگلا صفحہ ←",function(){go(n+1)});
 function go(i){if(i<0||i>=pages.length)return;var dir=i>n?"kx-next":"kx-prev";n=i;show(dir);box.scrollIntoView({behavior:"smooth"})}
 function show(dir){art.textContent="";art.style.fontSize=size+"rem";art.className="";if(dir){void art.offsetWidth;art.className=dir}
-pages[n].split("\n").forEach(function(l,i){l=l.trim();if(!l)return;var h=(!i&&l.length<60)||l.indexOf("## ")===0||(l.length<80&&/[:：]$/.test(l));art.appendChild(t(h?"h3":"p",null,l.replace(/^## /,"")))});
+pages[n].split("\n").forEach(function(l,i){l=l.trim();if(!l){art.appendChild(t("div",{style:"height:1.1em"}));return}var mark=/^#+\s*|\s*#+$/g,h=mark.test(l)||(!i&&l.length<60)||(l.length<80&&/[:：]$/.test(l));l=l.replace(mark,"");l&&art.appendChild(t(h?"h3":"p",null,l))});
 badge.textContent="صفحہ "+kxUr(n+1)+" از "+kxUr(pages.length)+" · کل مطالعہ تقریباً "+kxUr(kxMins(pages))+" منٹ";bar.style.width=(n+1)/pages.length*100+"%";prev.disabled=!n;next.disabled=n===pages.length-1;
 top.textContent="";pages.forEach(function(_,i){var b=btn(kxUr(i+1),function(){go(i)});if(i===n)b.className="on";top.appendChild(b)});
 try{localStorage.setItem(key,n)}catch(x){}}
@@ -879,7 +879,7 @@ function row(id,title){var d=find(id),c=d?kxFull(d).length:0;return t("div",{sty
 kxTitles(KXS).forEach(function(title,i){w.appendChild(row(kxId(KXS,i),title))});
 w.appendChild(t("h3",null,"اضافی مضامین"));docs.filter(function(d){return d.sec===KXS&&d.id.charAt(0)==="d"}).forEach(function(d){w.appendChild(row(d.id,d.title))});
 w.appendChild(btn("+ نیا مضمون",function(){edit({id:"d"+Date.now(),sec:KXS,title:"",author:"",pages:[""]})},"btn"));return w}
-var d=KXE.d,area=t("textarea",{rows:"16",style:"width:100%;line-height:2.2",placeholder:"یہاں متن پیسٹ کریں۔ ہیڈنگ کے آخر میں : لگائیں یا شروع میں ## لکھیں۔",oninput:function(){d.pages[KXE.n]=area.value}});area.value=d.pages[KXE.n]||"";
+var d=KXE.d,area=t("textarea",{rows:"16",style:"width:100%;line-height:2.2",placeholder:"یہاں متن پیسٹ کریں۔ ہیڈنگ کے آخر میں : لگائیں یا شروع میں # لکھیں۔ خالی لائن سے فاصلہ بنتا ہے۔",oninput:function(){d.pages[KXE.n]=area.value}});area.value=d.pages[KXE.n]||"";
 w.appendChild(t("input",{value:d.title,placeholder:"عنوان",style:"width:100%",oninput:function(ev){d.title=ev.target.value}}));
 w.appendChild(t("input",{value:d.author||"",placeholder:"مصنف کا نام",style:"width:100%",oninput:function(ev){d.author=ev.target.value}}));
 w.appendChild(t("div",null,d.pages.map(function(_,i){return btn("صفحہ "+kxUr(i+1),function(){KXE.n=i;Z()},i===KXE.n?"btn":"btn soft")})));
